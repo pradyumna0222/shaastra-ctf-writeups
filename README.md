@@ -22,7 +22,7 @@ Writeups of challenges solved by our team during Shaastra CTF.
 9. Maze Puzzle
 10. Torsion
 
-## prady_22 — 5 Challenges
+## prady_22 — 6 Challenges
 
 1. Time Capsule
 2. Constant Time
