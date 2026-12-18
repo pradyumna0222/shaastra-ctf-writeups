@@ -29,3 +29,4 @@ Writeups of challenges solved by our team during Shaastra CTF.
 3. Judgment Day
 4. Scan Mania
 5. Every Clue Counts
+6. Git
