@@ -6,7 +6,7 @@ Writeups of challenges solved by our team during Shaastra CTF.
 
 ![Architecture diagram](https://gitdiagram.com/pradyumna0222/shaastra-ctf-writeups/diagram.png)
 
-**Team Total:** 15 Challenges
+**Team Total:** 16 Challenges
 
 
 ## Tejzz — 10 Challenges
