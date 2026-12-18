@@ -1,0 +1,1 @@
+Step-by-step Shaastra CTF writeups, covering Cryptography, OSINT, Web Exploitation, Reverse Engineering, Binary Exploitation, Digital Forensics and Misc challenges, with scripts, commands and detailed solutions.
