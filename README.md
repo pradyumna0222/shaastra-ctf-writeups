@@ -4,8 +4,6 @@ Step-by-step Shaastra CTF writeups, covering Cryptography, OSINT, Web Exploitati
 
 Writeups of challenges solved by our team during Shaastra CTF.
 
-![Architecture diagram](https://gitdiagram.com/pradyumna0222/shaastra-ctf-writeups/diagram.png)
-
 **Team Total:** 16 Challenges
 
 
