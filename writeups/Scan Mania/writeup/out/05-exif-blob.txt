@@ -1,0 +1,13 @@
+$ exiftool -a -G1 Pictures/window.png | grep "Media Data"
+[QuickTime]     Media Data Size                 : 4446841
+[QuickTime]     Media Data Offset               : 3178
+[QuickTime]     Media Data Size                 : 1101
+[QuickTime]     Media Data Offset               : 4493165
+
+$ dd if=Pictures/window.png bs=1 skip=4493157 | xxd | tail -6
+00000400: 312e 3800 566d 3134 5531 4d79 5358 6c53  1.8.Vm14U1MySXlS
+00000410: 6132 5270 556d 3134 566c 6c58 6445 746a  a2RpUm14VllXdEtj
+00000420: 566d 787a 566d 7877 546b 3157 6348 6c58  VmxzVmxwTk1WcHlX
+00000430: 6132 4d78 5955 5a4a 6430 3155 556c 564e  a2MxYUZJd01UUlVN
+00000440: 5232 6832 5756 6378 5530 3572 4d55 5668  R2h2WVcxU05rMUVh
+00000450: 656a 4139 00                             ejA9.

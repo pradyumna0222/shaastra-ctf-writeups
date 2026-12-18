@@ -1,0 +1,6 @@
+Move> Moved. (exits: 2)
+Move> Moved. (exits: 2)
+Move> Moved. (exits: 2)
+Move> Exit reached! Flag: Shaastra{y0u_3sc4p3d_th3_gl4d3_n0w_run_m4z3_runn3r}
+
+

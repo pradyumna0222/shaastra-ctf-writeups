@@ -1,0 +1,4 @@
+                        <form method="POST">
+                                <input type="password" class="form-control rounded-0" id="password" name="password" required>
+                            <!-- Dev Note: The system hash is currently set to figure it out. Need to update to bcrypt soon. -->
+                            SYSTEM STATUS: ONLINE | ENCRYPTION: MD5 (DEPRECATED)

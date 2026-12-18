@@ -1,0 +1,787 @@
+{
+    "data": {
+        "__schema": {
+            "queryType": {
+                "name": "Query"
+            },
+            "mutationType": {
+                "name": "Mutation"
+            },
+            "types": [
+                {
+                    "name": "Query",
+                    "kind": "OBJECT",
+                    "fields": [
+                        {
+                            "name": "me",
+                            "args": [],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        },
+                        {
+                            "name": "companySecret",
+                            "args": [],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        },
+                        {
+                            "name": "debugSqlQuery",
+                            "args": [
+                                {
+                                    "name": "query",
+                                    "type": {
+                                        "name": "String",
+                                        "kind": "SCALAR",
+                                        "ofType": null
+                                    }
+                                }
+                            ],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        },
+                        {
+                            "name": "internalLogViewer",
+                            "args": [
+                                {
+                                    "name": "date",
+                                    "type": {
+                                        "name": "String",
+                                        "kind": "SCALAR",
+                                        "ofType": null
+                                    }
+                                },
+                                {
+                                    "name": "file",
+                                    "type": {
+                                        "name": "String",
+                                        "kind": "SCALAR",
+                                        "ofType": null
+                                    }
+                                }
+                            ],
+                            "type": {
+                                "name": null,
+                                "kind": "LIST",
+                                "ofType": {
+                                    "name": "String",
+                                    "kind": "SCALAR",
+                                    "ofType": null
+                                }
+                            }
+                        },
+                        {
+                            "name": "adminPanelConfig",
+                            "args": [
+                                {
+                                    "name": "token",
+                                    "type": {
+                                        "name": "String",
+                                        "kind": "SCALAR",
+                                        "ofType": null
+                                    }
+                                }
+                            ],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        },
+                        {
+                            "name": "serverTime",
+                            "args": [],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        },
+                        {
+                            "name": "listActiveSessions",
+                            "args": [
+                                {
+                                    "name": "filter",
+                                    "type": {
+                                        "name": "String",
+                                        "kind": "SCALAR",
+                                        "ofType": null
+                                    }
+                                }
+                            ],
+                            "type": {
+                                "name": null,
+                                "kind": "LIST",
+                                "ofType": {
+                                    "name": "String",
+                                    "kind": "SCALAR",
+                                    "ofType": null
+                                }
+                            }
+                        },
+                        {
+                            "name": "systemVersion",
+                            "args": [],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "String",
+                    "kind": "SCALAR",
+                    "fields": null
+                },
+                {
+                    "name": "Mutation",
+                    "kind": "OBJECT",
+                    "fields": [
+                        {
+                            "name": "updateMetadata",
+                            "args": [
+                                {
+                                    "name": "metadataJson",
+                                    "type": {
+                                        "name": null,
+                                        "kind": "NON_NULL",
+                                        "ofType": {
+                                            "name": "String",
+                                            "kind": "SCALAR"
+                                        }
+                                    }
+                                }
+                            ],
+                            "type": {
+                                "name": "UpdateMetadata",
+                                "kind": "OBJECT",
+                                "ofType": null
+                            }
+                        },
+                        {
+                            "name": "promoteToManager",
+                            "args": [],
+                            "type": {
+                                "name": "PromoteToManager",
+                                "kind": "OBJECT",
+                                "ofType": null
+                            }
+                        },
+                        {
+                            "name": "resetPassword",
+                            "args": [
+                                {
+                                    "name": "email",
+                                    "type": {
+                                        "name": "String",
+                                        "kind": "SCALAR",
+                                        "ofType": null
+                                    }
+                                }
+                            ],
+                            "type": {
+                                "name": "ResetPassword",
+                                "kind": "OBJECT",
+                                "ofType": null
+                            }
+                        },
+                        {
+                            "name": "uploadAvatar",
+                            "args": [
+                                {
+                                    "name": "filename",
+                                    "type": {
+                                        "name": "String",
+                                        "kind": "SCALAR",
+                                        "ofType": null
+                                    }
+                                },
+                                {
+                                    "name": "imageData",
+                                    "type": {
+                                        "name": "String",
+                                        "kind": "SCALAR",
+                                        "ofType": null
+                                    }
+                                }
+                            ],
+                            "type": {
+                                "name": "UploadAvatar",
+                                "kind": "OBJECT",
+                                "ofType": null
+                            }
+                        },
+                        {
+                            "name": "legacyLogin",
+                            "args": [
+                                {
+                                    "name": "password",
+                                    "type": {
+                                        "name": "String",
+                                        "kind": "SCALAR",
+                                        "ofType": null
+                                    }
+                                },
+                                {
+                                    "name": "username",
+                                    "type": {
+                                        "name": "String",
+                                        "kind": "SCALAR",
+                                        "ofType": null
+                                    }
+                                }
+                            ],
+                            "type": {
+                                "name": "LegacyLogin",
+                                "kind": "OBJECT",
+                                "ofType": null
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "UpdateMetadata",
+                    "kind": "OBJECT",
+                    "fields": [
+                        {
+                            "name": "ok",
+                            "args": [],
+                            "type": {
+                                "name": "Boolean",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Boolean",
+                    "kind": "SCALAR",
+                    "fields": null
+                },
+                {
+                    "name": "PromoteToManager",
+                    "kind": "OBJECT",
+                    "fields": [
+                        {
+                            "name": "newRole",
+                            "args": [],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "ResetPassword",
+                    "kind": "OBJECT",
+                    "fields": [
+                        {
+                            "name": "status",
+                            "args": [],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "UploadAvatar",
+                    "kind": "OBJECT",
+                    "fields": [
+                        {
+                            "name": "url",
+                            "args": [],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "LegacyLogin",
+                    "kind": "OBJECT",
+                    "fields": [
+                        {
+                            "name": "token",
+                            "args": [],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "__Schema",
+                    "kind": "OBJECT",
+                    "fields": [
+                        {
+                            "name": "types",
+                            "args": [],
+                            "type": {
+                                "name": null,
+                                "kind": "NON_NULL",
+                                "ofType": {
+                                    "name": null,
+                                    "kind": "LIST",
+                                    "ofType": {
+                                        "name": null
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "queryType",
+                            "args": [],
+                            "type": {
+                                "name": null,
+                                "kind": "NON_NULL",
+                                "ofType": {
+                                    "name": "__Type",
+                                    "kind": "OBJECT",
+                                    "ofType": null
+                                }
+                            }
+                        },
+                        {
+                            "name": "mutationType",
+                            "args": [],
+                            "type": {
+                                "name": "__Type",
+                                "kind": "OBJECT",
+                                "ofType": null
+                            }
+                        },
+                        {
+                            "name": "subscriptionType",
+                            "args": [],
+                            "type": {
+                                "name": "__Type",
+                                "kind": "OBJECT",
+                                "ofType": null
+                            }
+                        },
+                        {
+                            "name": "directives",
+                            "args": [],
+                            "type": {
+                                "name": null,
+                                "kind": "NON_NULL",
+                                "ofType": {
+                                    "name": null,
+                                    "kind": "LIST",
+                                    "ofType": {
+                                        "name": null
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "__Type",
+                    "kind": "OBJECT",
+                    "fields": [
+                        {
+                            "name": "kind",
+                            "args": [],
+                            "type": {
+                                "name": null,
+                                "kind": "NON_NULL",
+                                "ofType": {
+                                    "name": "__TypeKind",
+                                    "kind": "ENUM",
+                                    "ofType": null
+                                }
+                            }
+                        },
+                        {
+                            "name": "name",
+                            "args": [],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        },
+                        {
+                            "name": "description",
+                            "args": [],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        },
+                        {
+                            "name": "fields",
+                            "args": [
+                                {
+                                    "name": "includeDeprecated",
+                                    "type": {
+                                        "name": "Boolean",
+                                        "kind": "SCALAR",
+                                        "ofType": null
+                                    }
+                                }
+                            ],
+                            "type": {
+                                "name": null,
+                                "kind": "LIST",
+                                "ofType": {
+                                    "name": null,
+                                    "kind": "NON_NULL",
+                                    "ofType": {
+                                        "name": "__Field"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "interfaces",
+                            "args": [],
+                            "type": {
+                                "name": null,
+                                "kind": "LIST",
+                                "ofType": {
+                                    "name": null,
+                                    "kind": "NON_NULL",
+                                    "ofType": {
+                                        "name": "__Type"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "possibleTypes",
+                            "args": [],
+                            "type": {
+                                "name": null,
+                                "kind": "LIST",
+                                "ofType": {
+                                    "name": null,
+                                    "kind": "NON_NULL",
+                                    "ofType": {
+                                        "name": "__Type"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "enumValues",
+                            "args": [
+                                {
+                                    "name": "includeDeprecated",
+                                    "type": {
+                                        "name": "Boolean",
+                                        "kind": "SCALAR",
+                                        "ofType": null
+                                    }
+                                }
+                            ],
+                            "type": {
+                                "name": null,
+                                "kind": "LIST",
+                                "ofType": {
+                                    "name": null,
+                                    "kind": "NON_NULL",
+                                    "ofType": {
+                                        "name": "__EnumValue"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "inputFields",
+                            "args": [],
+                            "type": {
+                                "name": null,
+                                "kind": "LIST",
+                                "ofType": {
+                                    "name": null,
+                                    "kind": "NON_NULL",
+                                    "ofType": {
+                                        "name": "__InputValue"
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "ofType",
+                            "args": [],
+                            "type": {
+                                "name": "__Type",
+                                "kind": "OBJECT",
+                                "ofType": null
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "__TypeKind",
+                    "kind": "ENUM",
+                    "fields": null
+                },
+                {
+                    "name": "__Field",
+                    "kind": "OBJECT",
+                    "fields": [
+                        {
+                            "name": "name",
+                            "args": [],
+                            "type": {
+                                "name": null,
+                                "kind": "NON_NULL",
+                                "ofType": {
+                                    "name": "String",
+                                    "kind": "SCALAR",
+                                    "ofType": null
+                                }
+                            }
+                        },
+                        {
+                            "name": "description",
+                            "args": [],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        },
+                        {
+                            "name": "args",
+                            "args": [],
+                            "type": {
+                                "name": null,
+                                "kind": "NON_NULL",
+                                "ofType": {
+                                    "name": null,
+                                    "kind": "LIST",
+                                    "ofType": {
+                                        "name": null
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "type",
+                            "args": [],
+                            "type": {
+                                "name": null,
+                                "kind": "NON_NULL",
+                                "ofType": {
+                                    "name": "__Type",
+                                    "kind": "OBJECT",
+                                    "ofType": null
+                                }
+                            }
+                        },
+                        {
+                            "name": "isDeprecated",
+                            "args": [],
+                            "type": {
+                                "name": null,
+                                "kind": "NON_NULL",
+                                "ofType": {
+                                    "name": "Boolean",
+                                    "kind": "SCALAR",
+                                    "ofType": null
+                                }
+                            }
+                        },
+                        {
+                            "name": "deprecationReason",
+                            "args": [],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "__InputValue",
+                    "kind": "OBJECT",
+                    "fields": [
+                        {
+                            "name": "name",
+                            "args": [],
+                            "type": {
+                                "name": null,
+                                "kind": "NON_NULL",
+                                "ofType": {
+                                    "name": "String",
+                                    "kind": "SCALAR",
+                                    "ofType": null
+                                }
+                            }
+                        },
+                        {
+                            "name": "description",
+                            "args": [],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        },
+                        {
+                            "name": "type",
+                            "args": [],
+                            "type": {
+                                "name": null,
+                                "kind": "NON_NULL",
+                                "ofType": {
+                                    "name": "__Type",
+                                    "kind": "OBJECT",
+                                    "ofType": null
+                                }
+                            }
+                        },
+                        {
+                            "name": "defaultValue",
+                            "args": [],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "__EnumValue",
+                    "kind": "OBJECT",
+                    "fields": [
+                        {
+                            "name": "name",
+                            "args": [],
+                            "type": {
+                                "name": null,
+                                "kind": "NON_NULL",
+                                "ofType": {
+                                    "name": "String",
+                                    "kind": "SCALAR",
+                                    "ofType": null
+                                }
+                            }
+                        },
+                        {
+                            "name": "description",
+                            "args": [],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        },
+                        {
+                            "name": "isDeprecated",
+                            "args": [],
+                            "type": {
+                                "name": null,
+                                "kind": "NON_NULL",
+                                "ofType": {
+                                    "name": "Boolean",
+                                    "kind": "SCALAR",
+                                    "ofType": null
+                                }
+                            }
+                        },
+                        {
+                            "name": "deprecationReason",
+                            "args": [],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "__Directive",
+                    "kind": "OBJECT",
+                    "fields": [
+                        {
+                            "name": "name",
+                            "args": [],
+                            "type": {
+                                "name": null,
+                                "kind": "NON_NULL",
+                                "ofType": {
+                                    "name": "String",
+                                    "kind": "SCALAR",
+                                    "ofType": null
+                                }
+                            }
+                        },
+                        {
+                            "name": "description",
+                            "args": [],
+                            "type": {
+                                "name": "String",
+                                "kind": "SCALAR",
+                                "ofType": null
+                            }
+                        },
+                        {
+                            "name": "locations",
+                            "args": [],
+                            "type": {
+                                "name": null,
+                                "kind": "NON_NULL",
+                                "ofType": {
+                                    "name": null,
+                                    "kind": "LIST",
+                                    "ofType": {
+                                        "name": null
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "args",
+                            "args": [],
+                            "type": {
+                                "name": null,
+                                "kind": "NON_NULL",
+                                "ofType": {
+                                    "name": null,
+                                    "kind": "LIST",
+                                    "ofType": {
+                                        "name": null
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "__DirectiveLocation",
+                    "kind": "ENUM",
+                    "fields": null
+                }
+            ]
+        }
+    }
+}

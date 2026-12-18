@@ -1,0 +1,5 @@
+misc/Bananino - Shaastra (259 pts)
+We found a license checker on a retired server. It refuses to say what a valid key
+looks like, but it clearly knows. Find a key it accepts and see what it hands out.
+No server is involved. Everything you need is in the attached file (bananino).
+Flag format: Shaastra{...}

@@ -1,0 +1,14 @@
+d/d 11:	Desktop
++ r/r 13:	a.out
++ r/r 14:	adder.exe
++ r/r 15:	notasecret.sh
+d/d 1953:	Documents
++ r/r 16:	funnyspeech.txt
++ r/r 17:	oishimono ga tabetayi.txt
++ r/r 18:	my diary.txt
+d/d 1954:	Music
++ r/r 19:	Mzg1ODMxNTIzMzg1ODM3_JzthsfvUY24.MP3
+d/d 3905:	Pictures
++ r/r 20:	window.png
++ r/r 21:	flag
+V/V 25377:	$OrphanFiles

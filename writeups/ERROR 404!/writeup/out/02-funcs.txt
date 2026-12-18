@@ -1,0 +1,22 @@
+=== functions ===
+0000000000401000 T _init
+0000000000401110 T _start
+0000000000401140 T _dl_relocate_static_pie
+0000000000401150 t deregister_tm_clones
+0000000000401180 t register_tm_clones
+00000000004011c0 t __do_global_dtors_aux
+00000000004011f0 t frame_dummy
+00000000004011f6 T main
+000000000040120a T vuln
+00000000004012f4 T _fini
+
+=== strings ===
+Enter your username: 
+flag.txt
+flag.txt missing on server
+Error 404 !
+access_level
+_flags
+_flags2
+/mnt/c/Users/USER/OneDrive/Desktop/ctf-problems 2027
+_dl_relocate_static_pie

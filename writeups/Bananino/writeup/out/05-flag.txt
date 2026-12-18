@@ -1,0 +1,2 @@
+$ echo R3V3RS3M4NGO | ./bananino
+Enter license key: License accepted. Your reward: Shaastra{k3y_g3n_m4k3s_m3_d1zzy}

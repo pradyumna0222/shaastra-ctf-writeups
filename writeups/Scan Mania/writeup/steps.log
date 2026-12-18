@@ -1,0 +1,8 @@
+00-challenge.png | challenge description and given file | context
+01-recon.png | file/fdisk: MBR disk with one Linux partition at sector 2048 | needed the offset for Sleuth Kit
+02-fls.png | fls -r -o 2048: Desktop, Documents, Music, Pictures (flag, window.png) | located candidate files; extracted with tsk_recover -o 2048 -e
+03-heic.png | Pictures/flag and window.png are actually HEIC images; converted with ImageMagick | the extensions were misleading
+04-flag-photo.png | converted Pictures/flag shows handwritten "_the_fl@g}" | second half of the flag
+05-exif-blob.png | window.png has a second 1101-byte mdat (EXIF) with a long base64 string after the lens model | hidden first half
+06-solve-script.png | solve.py extracts and repeatedly base64-decodes the blob (fixing padding) | decoding logic
+07-flag.png | five base64 layers yield "Shaastra{Th!s_1s"; combined flag | final flag

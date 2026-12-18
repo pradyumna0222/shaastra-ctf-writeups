@@ -1,0 +1,74 @@
+    1325:	mov    eax,DWORD PTR [rbp-0x5c]
+    1328:	cdqe
+    132a:	movzx  eax,BYTE PTR [rbp+rax*1-0x50]
+    132f:	mov    edx,eax
+    1331:	mov    eax,edx
+    1333:	add    eax,eax
+    1335:	add    edx,eax
+    1337:	mov    eax,DWORD PTR [rbp-0x5c]
+    133a:	add    eax,0x1
+    133d:	cdqe
+    133f:	movzx  eax,BYTE PTR [rbp+rax*1-0x50]
+    1344:	add    eax,edx
+    1346:	mov    BYTE PTR [rbp-0x61],al
+    1349:	mov    eax,DWORD PTR [rbp-0x5c]
+    134c:	cdqe
+    134e:	lea    rdx,[rip+0xccb]        # 2020 <fgets@plt+0xf10>
+    1355:	movzx  eax,BYTE PTR [rax+rdx*1]
+    1359:	cmp    BYTE PTR [rbp-0x61],al
+    135c:	je     1377 <fgets@plt+0x267>
+    135e:	lea    rax,[rip+0xd11]        # 2076 <fgets@plt+0xf66>
+    1365:	mov    rdi,rax
+    1368:	call   10c0 <puts@plt>
+    136d:	mov    eax,0x1
+    1372:	jmp    1457 <fgets@plt+0x347>
+    1377:	add    DWORD PTR [rbp-0x5c],0x1
+    137b:	cmp    DWORD PTR [rbp-0x5c],0xa
+    137f:	jle    1325 <fgets@plt+0x215>
+    1381:	mov    BYTE PTR [rbp-0x62],0x0
+    1385:	mov    DWORD PTR [rbp-0x58],0x0
+    138c:	jmp    139f <fgets@plt+0x28f>
+    138e:	mov    eax,DWORD PTR [rbp-0x58]
+    1391:	cdqe
+    1393:	movzx  eax,BYTE PTR [rbp+rax*1-0x50]
+    1398:	xor    BYTE PTR [rbp-0x62],al
+    139b:	add    DWORD PTR [rbp-0x58],0x1
+    139f:	cmp    DWORD PTR [rbp-0x58],0xb
+    13a3:	jle    138e <fgets@plt+0x27e>
+    13a5:	cmp    BYTE PTR [rbp-0x62],0x9
+    13a9:	je     13c4 <fgets@plt+0x2b4>
+    13e1:	mov    eax,DWORD PTR [rbp-0x54]
+    13e4:	cdqe
+    13e6:	lea    rdx,[rip+0xc53]        # 2040 <fgets@plt+0xf30>
+    13ed:	movzx  esi,BYTE PTR [rax+rdx*1]
+    13f1:	mov    ecx,DWORD PTR [rbp-0x54]
+    13f4:	movsxd rax,ecx
+    13f7:	imul   rax,rax,0x2aaaaaab
+    13fe:	shr    rax,0x20
+    1402:	mov    edx,eax
+    1404:	sar    edx,1
+    1406:	mov    eax,ecx
+    1408:	sar    eax,0x1f
+    140b:	sub    edx,eax
+    140d:	mov    eax,edx
+    140f:	add    eax,eax
+    1411:	add    eax,edx
+    1413:	shl    eax,0x2
+    1416:	sub    ecx,eax
+    1418:	mov    edx,ecx
+    141a:	movsxd rax,edx
+    141d:	movzx  eax,BYTE PTR [rbp+rax*1-0x50]
+    1422:	xor    esi,eax
+    1424:	mov    edx,esi
+    1426:	mov    eax,DWORD PTR [rbp-0x54]
+    1429:	mov    ecx,eax
+    142b:	mov    eax,ecx
+    142d:	shl    eax,0x3
+    1430:	sub    eax,ecx
+    1432:	xor    eax,edx
+    1434:	movzx  eax,al
+    1437:	mov    edi,eax
+    1439:	call   10b0 <putchar@plt>
+    143e:	add    DWORD PTR [rbp-0x54],0x1
+    1442:	cmp    DWORD PTR [rbp-0x54],0x1f
+    1446:	jle    13e1 <fgets@plt+0x2d1>

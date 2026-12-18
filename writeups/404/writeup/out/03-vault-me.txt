@@ -1,0 +1,4 @@
+$ curl .../api/vault/me -H 'X-Team-Token: <TOKEN>' -H 'X-Vault: <VAULT-TOKEN>'
+{ "id":"c8c5c2ef-...","name":"No_LOG$","own_flag":null,"can_unhide":false,
+  "count":0,"self_ruined":false,
+  "rules":{"min_ruins":2,"max_ruins":4,"self_ruin_allowed":true, ...} }

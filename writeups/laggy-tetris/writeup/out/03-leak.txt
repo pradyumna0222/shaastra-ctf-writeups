@@ -1,0 +1,25 @@
+15:pub const LEAKED_SCORES: usize = 4; // raw generator outputs shown as the cabinet's high-score table
+16-pub const WINDOW_MS: u64 = 2000;
+17-
+18-pub const PIECES: &[u8; 7] = b"IJLOSTZ";
+--
+20:/// xorshift128+ (Vigna). Output is s0 + s1.
+21-#[derive(Clone)]
+22-pub struct Rng {
+23-    s: [u64; 2],
+--
+136:        let scores: Vec<u64> = (0..LEAKED_SCORES).map(|_| rng.next() >> 12).collect();
+137-        let mut queue = VecDeque::new();
+138-        for _ in 0..OPENING_BAGS {
+139-            for p in bag(&mut rng) {
+149-    let elapsed = now_ms().saturating_sub(s.issued);
+150-    let need = r.windows.len() as u64 * engine::WINDOW_MS;
+151:    if elapsed + 500 < need {
+152-        let wait = need - 500 - elapsed;
+153-        return Err(err(
+--
+177-                "history_changed",
+178-                format!(
+179:                    "window {} was already submitted and cannot be changed or removed; resend your earlier windows exactly, then add new ones",
+180-                    i + 1
+181-                ),

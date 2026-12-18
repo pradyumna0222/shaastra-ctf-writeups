@@ -1,0 +1,8 @@
+Clue 1: "Expect More. Pay Less." -> Target Corporation slogan (US retailer)
+Clue 2: Target receipt "REC#" layout: <register>-<STORE#>-<txn>-<seq>
+        Rec#: 0-1375-0044-9281  -> store number T-1375
+Lookup: target.com store page .../mpls-nicollet-mall/1375
+        Waymarking: Target T-1375, 900 Nicollet Mall, Downtown Minneapolis, MN
+        (Target's flagship urban store, opened 10 Oct 2001)
+Winter gloves + lip balm + deep moisturizer -> cold Minnesota winter, fits.
+"Out of the country" -> suspect was in the USA. "Some mall" -> Nicollet Mall.

@@ -1,0 +1,5 @@
+[*] token f9b126bef8e41e9d14006d8330d5284e.1797606 ... scores [1858746903024642, 3236645368745866, 4152008892998123, 1964271822003352]
+[+] RNG state recovered: 0x51ca942c7c966db6 0xd47d9ace5de36af0 (deal verified)
+[+] plan: 8 windows, local replay -> won 50 lines, 119 pieces
+[*] waiting 9.9s for the lag windows to flush
+[+] server: {"cur": [[1, 19], [0, 17], [0, 18], [0, 19]], "cur_kind": "L", "flag": "Shaastra{n3v3r_g0nn4_g1v3_y0u_4n_I_p13c3}", "lines": 50, "status": "won", "windows": 7}

@@ -1,0 +1,3 @@
+$ mutation { updateMetadata(metadataJson:"{\"role\":\"MANAGER\"}") { ok } }
+{"errors":[{"message":"Invalid Config Key: 'role'. Allowed keys are:
+ ['theme', 'notifications', 'debug_mode']"}],"data":{"updateMetadata":null}}

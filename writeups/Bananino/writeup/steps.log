@@ -1,0 +1,6 @@
+01-challenge.png | Challenge description | Context: offline license checker that prints the flag
+02-recon.png | file + strings output | Stripped x86-64 ELF; strings show prompt, "Invalid key.", "License accepted. Your reward:"
+03-checks.png | Disassembly of the key checks and reward loop | Key must be 12 chars [A-Z0-9]; chained constraint (3*k[i]+k[i+1])&0xff==T[i] against table at 0x2020; XOR of all bytes == 9; reward = D[i]^k[i%12]^(7*i) with D at 0x2040
+04-solve.png | Solver output | Fixing k[0] determines the whole key; only 36 candidates; unique key R3V3RS3M4NGO
+05-flag.png | Running the real binary with the key | Binary itself prints the flag
+06-solve-script.png | Solve script | Full solver

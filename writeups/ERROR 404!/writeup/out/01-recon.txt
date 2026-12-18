@@ -1,0 +1,12 @@
+=== file ===
+err: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=298b02296d77327bb2331b4005db6f24f4ef0d1a, for GNU/Linux 3.2.0, with debug_info, not stripped
+
+=== RELRO/Canary/NX/PIE (readelf) ===
+
+-- PIE:
+  Type:                              EXEC (Executable file)
+-- NX (GNU_STACK):
+  GNU_STACK      0x0000000000000000 0x0000000000000000 0x0000000000000000
+                 0x0000000000000000 0x0000000000000000  RW     0x10
+-- Canary/symbols:
+                 U fgets@GLIBC_2.2.5

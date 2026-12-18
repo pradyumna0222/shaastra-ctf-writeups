@@ -1,0 +1,4 @@
+02-recon.png | manual probing: Blocked / Moved (exits: N) responses | showed the oracle for wall vs open cell
+03-dfs-events.png | DFS log of trap cells ("You're trapped!") and the exit | traps end the connection, so solver reconnects and replays the path
+04-flag.png | clean replay of route ddssssddddddssddddssssss returning the flag | verification
+05-solve.png | DFS solver script | the exploit

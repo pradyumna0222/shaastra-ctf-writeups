@@ -1,0 +1,11 @@
+diskkkk.img: DOS/MBR boot sector; partition 1 : ID=0x83, start-CHS (0x10,0,1), end-CHS (0x3ff,3,32), startsector 2048, 202752 sectors
+Disk diskkkk.img: 100 MiB, 104857600 bytes, 204800 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x003b273f
+
+Device       Boot Start    End Sectors Size Id Type
+diskkkk.img1       2048 204799  202752  99M 83 Linux
+Cannot determine file system type

@@ -1,0 +1,3 @@
+01-recon.png | share files and quorum.py changelog | shows Meera(x=2)/Kabir 1080 hourly deals, coefficients drawn from 1..255 (never zero)
+02-exploit.png | solve.py: per-hour elimination of key-byte guesses that force a1=0 or a2=0 | the "fix" 1+randbelow(255) makes coefficients non-uniform, leaking the secret over many deals
+03-flag.png | solver output: recovered key, AES-GCM tag verified, flag printed | final flag

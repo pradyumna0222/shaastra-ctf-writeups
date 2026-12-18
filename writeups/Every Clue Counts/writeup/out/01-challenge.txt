@@ -1,0 +1,6 @@
+Every Clue Counts (OSINT, 199 pts, Shaastra)
+Receipt fragment:
+  Expect More. Pay Less
+  Rec#: 0-1375-0044-9281
+  Items: Winter Gloves, Lip Balm, Deep Moisturizer
+Flag: Shaastra{NAME_OF_THE_MALL}

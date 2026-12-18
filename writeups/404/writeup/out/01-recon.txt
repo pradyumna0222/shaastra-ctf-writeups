@@ -1,0 +1,11 @@
+$ curl -s http://34.14.161.157:8082/   (HTTP 404, but body is the app)
+
+404 "Report this broken link" page. Inline JS logic:
+  localStorage K='nf_tok' (team token), V='nf_vault'
+  ?token=... sets nf_tok
+  POST /api/report {message}  headers: X-Team-Token, X-Vault
+    -> if resp.staff: store staff.vault in nf_vault, import(staff.app).start()
+  if nf_vault present -> import('/static/triage.js').start()
+
+Comment in HTML: "tickets are filed as JSON"
+Report label: "Public tickets are visible to everyone; internal ones go to staff."

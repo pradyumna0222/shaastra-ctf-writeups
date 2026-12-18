@@ -1,0 +1,6 @@
+01-challenge.png | Challenge README | Interpreter semantics: 80x25 torus, unbounded cells, ~ = -1 on EOF
+02-source.png | torsion.bf source | Rows 2-3 hold target as hex nibbles A-P; rows 6-20 are reader/mixer/comparer
+02b-analysis.png | Decoded checker logic | Mixer reads its own code as key and self-modifies multiplier/sign; key stream is input-independent
+03a-exploit.png | solve.py | Recomputes key stream from the grid and inverts the 128 steps backwards mod 251
+03-solve.png | solve.py output | Recovered flag
+04-verify.png | Reference interpreter output | Flag accepted with "Correct!"

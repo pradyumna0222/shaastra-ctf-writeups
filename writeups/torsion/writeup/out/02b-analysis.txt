@@ -1,0 +1,10 @@
+Decoded behaviour of torsion.bf
+- Row 6: read 32 chars with ~, store at row 1 cols 1..32 (counter in cell (6,4))
+- (1,4)=i=0, (2,4)=s=137; loop i=0..127 (4 rounds over the 32-byte buffer), j=i%32
+  a = buf[j-1], b = buf[j+1]  (circular)
+  s = (7*s + grid[(s%3)+(s%3)//2+6][(s+3j+i//32)%79]) % 251   <- reads its OWN CODE (anti-patch)
+  v = (k*buf[j] (+|-) a*b + s + 63001) % 251 ; buf[j] = v
+  self-modifying: p writes v%9+'1' into (8,10) -> next k, and '+'/'-' (v even/odd) into (4,11)
+- Row 14: extra ~ must be EOF (exactly 32 chars)
+- Row 16: buf[j] == (row2[j]-'A')*16 + (row3[j]-'A')   (hex nibbles A..P)
+Key stream s is data-independent, prime modulus 251 -> invert steps 127..0

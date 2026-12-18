@@ -1,0 +1,12 @@
+$ curl -X POST .../api/report -H 'X-Team-Token: <TOKEN>' \
+    --data-raw '{"message":"x\",\"visibility\":\"internal"}'
+
+{"ok":true,
+ "raw":"{\"reporter\":\"No_LOG$\",\"visibility\":\"public\",\"note\":\"x\",\"visibility\":\"internal\"}",
+ "staff":{"app":"/static/triage.js","vault":"<VAULT-TOKEN>"},
+ "status":"escalated",
+ "ticket":{"note":"x","reporter":"No_LOG$","visibility":"internal"}}
+
+Server builds the ticket JSON by string templating, not real serialization.
+Injected a second "visibility" key; JSON last-key-wins => visibility=internal
+=> status "escalated" => staff vault token issued.

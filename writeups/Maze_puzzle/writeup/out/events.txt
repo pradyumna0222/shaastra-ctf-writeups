@@ -1,0 +1,7 @@
+ddssa+a: You're trapped!
+ddssssssaassssddwwddw+w: You're trapped!
+ddssssssaassssddssa+a: You're trapped!
+ddssssssaassssddddddddssddwww+w: You're trapped!
+ddssssddwwwwddssddww+a: You're trapped!
+ddssssddddddssddwwwwwwddsss+s: You're trapped!
+ddssssddddddssddddsssss+s: Exit reached! Flag: Shaastra{y0u_3sc4p3d_th3_gl4d3_n0w_run_m4z3_runn3r}

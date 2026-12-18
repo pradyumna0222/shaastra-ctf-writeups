@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laggy Tetris</title>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script></head><body>
+<main class="page game">
+<h2>Laggy Tetris</h2>
+<div id="login"><div id="who" class="msg"></div><button class="btn primary mt-s" id="go">Start</button><div id="lerr" class="err msg mt-s"></div></div>
+<div id="game" hidden>
+<canvas id="c" class="board" width="300" height="600"></canvas>
+<div id="bar" class="progress"><div></div></div>
+<div id="info"></div>
+<div id="err" class="err msg"></div>
+<div id="queue" class="ok msg queue"></div>
+<div>← → move · ↑ cw · Z ccw · ↓ soft · Space drop</div>
+<div id="log" class="muted msg"></div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const COL={I:'#0bc',J:'#46f',L:'#f90',O:'#db0',S:'#2b4',T:'#a3e',Z:'#e33'};
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let S=null, windows=[], buf='', state=null, started=0, busy=false;
+const ctx=$('c').getContext('2d');
+function draw(){
+  ctx.clearRect(0,0,300,600);
+  if(!state)return;
+  state.board.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=='.'){ctx.fillStyle=COL[ch]||cssv('--garbage');ctx.fillRect(x*30,y*30,29,29);}}));
+  ctx.fillStyle=cssv('--cur');
+  state.cur.forEach(([x,y])=>ctx.fillRect(x*30,y*30,29,29));
+}
+addEventListener('themechange',draw);
+// Always resolves; network failures become a {netfail:true} result with a readable message.
+async function api(path,body){
+  try{
+    const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+    const data=await r.json().catch(()=>({error:'the server sent an unreadable reply (HTTP '+r.status+')',fault:'server'}));
+    return {ok:r.ok,status:r.status,data};
+  }catch(e){
+    return {ok:false,status:0,netfail:true,data:{error:'cannot reach the server - check your connection; this is not a game error',fault:'server'}};
+  }
+}
+const who=d=>d.fault==='server'?'Server problem (not your fault): ':'Problem: ';
+$('who').textContent='Press Start when you are ready.';
+$('go').onclick=async()=>{
+  const r=await api('/api/start',{});
+  if(!r.ok){$('lerr').textContent=who(r.data)+(r.data.error||'request failed');return;}
+  $('lerr').textContent='';
+  S=r.data;started=Date.now();windows=[];buf='';
+  $('login').hidden=true;$('game').hidden=false;
+  $('log').textContent='opening deal: '+S.deal;
+  state={board:Array(20).fill('.'.repeat(10)),cur:[]};draw();
+  tick();
+};
+const KEYS={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'X',z:'Z',Z:'Z',ArrowDown:'D',' ':'H'};
+addEventListener('keydown',e=>{
+  if(!S||!KEYS[e.key])return;e.preventDefault();
+  if(buf.length<S.max_actions){buf+=KEYS[e.key];$('queue').textContent='queued: '+buf;}
+});
+function tick(){
+  const el=Date.now()-started;
+  const next=(windows.length+1)*S.window_ms;
+  $('bar').firstChild.style.width=Math.min(100,100*(1-(next-el)/S.window_ms))+'%';
+  if(el>=next&&!busy){flush();}
+  if(!S.done)requestAnimationFrame(tick);
+}
+async function flush(){
+  busy=true;
+  const w=buf;buf='';$('queue').textContent='';
+  windows.push(w);
+  let r;
+  for(;;){
+    r=await api('/api/play',{token:S.token,windows});
+    if(r.status===425){await new Promise(z=>setTimeout(z,300));continue;}      // window not flushed yet: just wait
+    if(r.data.fault==='server'||r.netfail){                                    // our side is down: retry, the submit is idempotent
+      $('err').textContent=who(r.data)+r.data.error+' - retrying...';
+      await new Promise(z=>setTimeout(z,1500));continue;
+    }
+    break;
+  }
+  busy=false;
+  if(!r.ok){$('err').textContent=who(r.data)+(r.data.error||'request failed');S.done=true;return;}
+  $('err').textContent='';
+  state=r.data;draw();
+  $('info').textContent=`piece ${state.cur_kind} · lines ${state.lines}/${S.target_lines} · window ${state.windows}/${S.max_windows}`;
+  if(state.status!=='playing'){S.done=true;$('info').textContent+=' · '+state.status.toUpperCase()+(state.flag?' · '+state.flag:'')+(state.reason?' · '+state.reason:'');}
+}
+</script></body></html>

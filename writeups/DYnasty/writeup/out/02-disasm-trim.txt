@@ -1,0 +1,45 @@
+0000000000001169 <_Z2pfv>:
+    1169:	push   rbp
+    116a:	mov    rbp,rsp
+    116d:	lea    rax,[rip+0xe90]        # 2004 <_IO_stdin_used+0x4>
+    1174:	mov    rdi,rax
+    1177:	call   1040 <system@plt>
+    117c:	nop
+    117d:	pop    rbp
+    117e:	ret
+
+000000000000117f <_Z4vulnv>:
+    117f:	push   rbp
+    1180:	mov    rbp,rsp
+    1183:	sub    rsp,0x40
+    1187:	lea    rax,[rip+0xe87]        # 2015 <_IO_stdin_used+0x15>
+    118e:	mov    rdi,rax
+    1191:	mov    eax,0x0
+    1196:	call   1050 <printf@plt>
+    119b:	lea    rax,[rbp-0x40]
+    119f:	lea    rdx,[rip+0xe7d]        # 2023 <_IO_stdin_used+0x23>
+    11a6:	mov    rsi,rax
+    11a9:	mov    rdi,rdx
+    11ac:	mov    eax,0x0
+    11b1:	call   1060 <__isoc23_scanf@plt>
+    11b6:	lea    rax,[rbp-0x40]
+    11ba:	mov    rdi,rax
+    11bd:	mov    eax,0x0
+    11c2:	call   1050 <printf@plt>
+    11c7:	mov    edi,0xa
+    11cc:	call   1030 <putchar@plt>
+    11d1:	lea    rax,[rip+0xe4e]        # 2026 <_IO_stdin_used+0x26>
+    11d8:	mov    rdi,rax
+    11db:	mov    eax,0x0
+    11e0:	call   1050 <printf@plt>
+    11e5:	lea    rax,[rbp-0x40]
+    11e9:	lea    rdx,[rip+0xe33]        # 2023 <_IO_stdin_used+0x23>
+    11f0:	mov    rsi,rax
+    11f3:	mov    rdi,rdx
+    11f6:	mov    eax,0x0
+    11fb:	call   1060 <__isoc23_scanf@plt>
+    1200:	nop
+    1201:	leave
+    1202:	ret
+
+0000000000001203 <main>:

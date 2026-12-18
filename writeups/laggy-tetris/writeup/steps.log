@@ -1,0 +1,7 @@
+01-challenge.png | Challenge description | Rules: 50 lines, 2s lag windows, given Rust source
+02-start.png | /api/start response with deal (42 pieces) and 4 "high scores" | Scores are raw xorshift128+ outputs (top 52 bits) - RNG state leak
+03-leak.png | Engine/server source: xorshift128+, LEAKED_SCORES, timing check, history lock | Shows the leak and that all windows can be submitted at once after waiting
+04-crack.png | z3 recovers 128-bit initial state from the 4 scores of 02-start; verified against the deal | Lets us predict every future piece and garbage hole
+06-exploit.png | Full solve script: start, crack, plan, verify, wait, submit | Exploit
+07-planner.png | Beam-search planner packing placements into <=64-action windows | Plays 50 lines in 8 windows (119 pieces)
+05-flag.png | Server response status won, 50 lines, flag | Final flag

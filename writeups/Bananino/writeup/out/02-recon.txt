@@ -1,0 +1,48 @@
+bananino: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=8776f783183c43ecb9e28075896a6cb89ce928a8, for GNU/Linux 3.2.0, stripped
+/lib64/ld-linux-x86-64.so.2
+fgets
+stdin
+__stack_chk_fail
+putchar
+strlen
+strcspn
+__libc_start_main
+__cxa_finalize
+printf
+libc.so.6
+GLIBC_2.4
+GLIBC_2.34
+GLIBC_2.2.5
+_ITM_deregisterTMCloneTable
+__gmon_start__
+_ITM_registerTMCloneTable
+Enter license key: 
+Invalid key.
+License accepted. Your reward: 
+9*3$"
+GCC: (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+.shstrtab
+.note.gnu.build-id
+.interp
+.gnu.hash
+.dynsym
+.dynstr
+.gnu.version
+.gnu.version_r
+.rela.dyn
+.rela.plt
+.init
+.plt.got
+.plt.sec
+.text
+.fini
+.rodata
+.eh_frame_hdr
+.eh_frame
+.note.gnu.property
+.note.ABI-tag
+.init_array
+.fini_array
+.dynamic
+.data
+.comment

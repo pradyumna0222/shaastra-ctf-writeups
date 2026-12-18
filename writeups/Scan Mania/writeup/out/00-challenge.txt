@@ -1,0 +1,4 @@
+Scan Mania (osint, 164 pts) - Shaastra
+We found a disk while surfing through the internet. Analyze it.
+Flag format: Shaastra{...}
+Files: diskkkk.zip -> diskkkk.img

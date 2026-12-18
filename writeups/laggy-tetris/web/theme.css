@@ -1,0 +1,62 @@
+/* Shaastra CTF shared theme: light + dark. SOURCE OF TRUTH is assets/theme/. Do not edit the copies in
+   each question's web dir by hand: change this file, then run solutions/tools/sync-theme.sh.
+   Default = dark (rCTF's #111); follows the OS if it asks for light; [data-theme] (set by theme.js) wins. */
+:root{
+  --bg:#111111;--surface:#1b1b1d;--fg:#e8e8ea;--muted:#9a9aa2;--line:#303034;
+  --accent:#5b8cff;--accent-fg:#ffffff;--link:#7aa2ff;
+  --danger:#ff6b6b;--danger-bg:#2a1719;--ok:#4cd07d;--code:#202023;
+  --board-bg:#000000;--board-line:#3a3a40;--cur:#ffffff;--garbage:#6a6a72;
+  --radius:8px;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme=dark]){
+    --bg:#f6f6f8;--surface:#ffffff;--fg:#1c1c20;--muted:#62626b;--line:#dcdce2;
+    --accent:#2f5fe0;--accent-fg:#ffffff;--link:#2250c8;
+    --danger:#c62f2f;--danger-bg:#fdeeee;--ok:#1a8f4a;--code:#efeff3;
+    --board-bg:#e9e9f0;--board-line:#c3c3cc;--cur:#111111;--garbage:#8a8a94;color-scheme:light;
+  }
+}
+:root[data-theme=light]{
+  --bg:#f6f6f8;--surface:#ffffff;--fg:#1c1c20;--muted:#62626b;--line:#dcdce2;
+  --accent:#2f5fe0;--accent-fg:#ffffff;--link:#2250c8;
+  --danger:#c62f2f;--danger-bg:#fdeeee;--ok:#1a8f4a;--code:#efeff3;
+  --board-bg:#e9e9f0;--board-line:#c3c3cc;--cur:#111111;--garbage:#8a8a94;color-scheme:light;
+}
+
+/* Everything below is scoped to main.page (the challenge pages), so injecting this file into the rCTF site
+   only brings the colour tokens and the toggle button, never the challenge-page layout. */
+*{box-sizing:border-box}
+body:has(>main.page){margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--fg);font:16px/1.5 var(--font)}
+main.page{text-align:center;padding:24px;max-width:560px;width:100%}
+main.page.wide{max-width:780px;text-align:left}
+main.page.game{display:flex;flex-direction:column;align-items:center;gap:10px;font:14px/1.4 var(--mono)}
+main.page h1{font-size:96px;margin:0;letter-spacing:-4px;color:var(--muted)}
+main.page h2{font-weight:500;margin:0 0 8px}
+main.page p,main.page .muted{color:var(--muted)}
+main.page a,main.page button.link{color:var(--link);background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;padding:0}
+main.page .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:left}
+main.page label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+main.page :is(input:not([type=checkbox]):not([type=radio]),textarea,select){width:100%;font:14px var(--mono);padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+main.page :is(input,textarea):focus{outline:2px solid var(--accent);outline-offset:0}
+main.page :is(.btn,button:not(.link)),.theme-toggle{padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg);cursor:pointer;font:inherit;font-size:14px}
+main.page .btn.primary{border-color:var(--accent);background:var(--accent);color:var(--accent-fg)}
+main.page .btn.danger{border-color:var(--danger);color:var(--danger)}
+main.page button:disabled{opacity:.4;cursor:default}
+main.page pre{white-space:pre-wrap;word-break:break-all;background:var(--code);border-radius:6px;padding:10px;font:13px var(--mono);margin:12px 0 0}
+main.page code{font:13px var(--mono);word-break:break-all}
+main.page .err{color:var(--danger)}
+main.page .ok{color:var(--ok)}
+main.page table{width:100%;border-collapse:collapse;font-size:14px}
+main.page :is(td,th){padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+main.page tr.ru td{background:var(--danger-bg)}
+main.page .bar{display:flex;flex-direction:row;gap:12px;align-items:center;justify-content:space-between;margin:10px 0}
+main.page .bar input{max-width:260px}
+main.page .progress{margin:8px auto 0;width:300px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+main.page .progress>div{height:100%;background:var(--accent);width:0}
+main.page canvas.board{background:var(--board-bg);border:2px solid var(--board-line)}
+main.page .mt{margin-top:24px}main.page .mt-s{margin-top:10px}main.page .mb{margin-bottom:12px}
+main.page .msg{max-width:420px;word-break:break-all}
+main.page .queue{min-height:1.4em}
+.theme-toggle{position:fixed;top:12px;right:12px;z-index:1000;width:36px;height:36px;padding:0;border-radius:50%;font-size:16px;line-height:1}
+[hidden]{display:none!important}

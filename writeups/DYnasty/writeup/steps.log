@@ -1,0 +1,6 @@
+01-recon.png | file + checksec output | PIE, NX, Full RELRO, no stack canary -> ret overwrite viable with a leak
+02-disasm.png | disassembly of pf/vuln/main | pf() runs system("cat D_A_flag.txt"); vuln has printf(buf) fmt-string + two unbounded scanf("%s")
+03-leak.png | %15$p leaking saved return address | leaks main+0x9 on the stack -> defeats PIE, base = leak - 0x120c
+04-offset.png | stack layout / offset calc | 64-byte buf + 8 saved rbp = 72 bytes to saved RIP; scanf %s overflows it
+06-exploit.png | full pwntools solve script | leak PIE, then overflow RIP with ret-gadget + pf address
+05-flag.png | final flag from live service | Shaastra{...}

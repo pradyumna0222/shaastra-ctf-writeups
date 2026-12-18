@@ -1,0 +1,21 @@
+hour,x,share
+1,5,600ab71485fdc2f63cffa8fc500df2bea36e9a00ca6dd7f7c12dd4c7a094850c
+2,5,4f0de75a10497d929ebb612742d20c54ab56bcfdf76bb3fdccd6d380c602cf1f
+#!/usr/bin/env python3
+# quorum.py - "any three of five" key custody (Shamir secret sharing)
+#
+# The 32-byte vault key is shared one byte at a time over GF(2^8), using the
+# AES polynomial. Custodian x holds f(x) for every byte; f(0) is the key byte.
+#
+# Changelog:
+#   1.0  first release, 3-of-5
+#   1.1  shares are dealt again every hour, so a stolen share goes stale fast.
+#        The vault key itself stays the same.
+#   1.2  fix from the audit: some deals could be opened with fewer than three
+#        shares. Every deal now really needs three.
+    shares = {x: bytearray() for x in CUSTODIANS}
+    for byte in key:
+        coeffs = [byte] + [1 + secrets.randbelow(255) for _ in range(THRESHOLD - 1)]
+        for x in CUSTODIANS:
+            shares[x].append(poly_eval(coeffs, x))
+    return {x: bytes(s) for x, s in shares.items()}

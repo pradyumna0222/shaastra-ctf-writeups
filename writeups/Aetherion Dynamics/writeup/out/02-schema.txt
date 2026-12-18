@@ -1,0 +1,5 @@
+# GraphQL introspection: Query + Mutation fields
+Query:  me, companySecret, debugSqlQuery, internalLogViewer,
+        adminPanelConfig(token), serverTime, listActiveSessions, systemVersion
+Mutation: updateMetadata(metadataJson!), promoteToManager, resetPassword,
+          uploadAvatar, legacyLogin(username,password)

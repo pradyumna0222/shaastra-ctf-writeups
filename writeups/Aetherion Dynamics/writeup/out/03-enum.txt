@@ -1,0 +1,6 @@
+$ query { me }
+{"data":{"me":"User: guest_employee | Role: MANAGER | Metadata: {\"debug_mode\":true}"}}
+$ query { companySecret }
+{"data":{"companySecret":"Shaastra{Wh1ch_D3v_L3ft_D3bug_M0d3_F1r3_H1m}"}}
+$ mutation { promoteToManager }
+{"data":{"promoteToManager":{"newRole":"MANAGER"}}}

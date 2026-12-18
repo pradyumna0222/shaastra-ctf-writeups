@@ -1,0 +1,7 @@
+$ nc 34.100.195.217 5002
+You wake up inside a dark labyrinth. Navigate using w/s/a/d.
+Start. (exits: 1)
+Move> w  -> Blocked by a wall.
+Move> a  -> Blocked by a wall.
+Move> s  -> Blocked by a wall.
+Move> d  -> Moved. (exits: 2)

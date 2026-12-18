@@ -1,0 +1,9 @@
+$ python3 -I solve.py Pictures/window.png
+layer 1: b'VmxSS2IyRkdiRmxVYWtKcVlsVlpNMVpyWkc1aFIwMTRUMGhvYW1SNk1Eaz0='
+layer 2: b'VlRKb2FGbFlUakJqYlVZM1ZrZG5hR014T0hoamR6MDk='
+layer 3: b'VTJoaFlYTjBjbUY3VkdnaGMxOHhjdz09'
+layer 4: b'U2hhYXN0cmF7VGghc18xcw=='
+layer 5: b'Shaastra{Th!s_1s'
+flag part 1: Shaastra{Th!s_1s
+flag part 2 (handwritten in Pictures/flag): _the_fl@g}
+flag: Shaastra{Th!s_1s_the_fl@g}

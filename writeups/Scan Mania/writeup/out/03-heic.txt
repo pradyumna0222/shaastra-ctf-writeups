@@ -1,0 +1,6 @@
+$ file Pictures/*
+Pictures/flag:       ISO Media, HEIF Image HEVC Main or Main Still Picture Profile
+Pictures/window.png: ISO Media, HEIF Image HEVC Main or Main Still Picture Profile
+
+$ convert Pictures/flag flag.png  (HEIC -> PNG)
+Image shows handwritten text: "_the_fl@g}"

@@ -1,0 +1,7 @@
+web/Laggy Tetris - Shaastra - 477 points
+The arcade cabinet in the back room has a terrible link to its controller: it only reads your
+buttons once every two seconds, but it reads everything you pressed. The house rules say clear
+50 lines before the cabinet gets bored of you.
+Nobody has managed it by hand.
+Cabinet: http://34.100.195.217:8081
+Downloads: laggy-tetris-dist.tar.gz
